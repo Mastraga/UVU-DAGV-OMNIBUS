@@ -1,30 +1,31 @@
 //Maya ASCII 2027 scene
 //Name: RiggingFinal.ma
-//Last modified: Fri, Dec 04, 2026 11:56:48 PM
+//Last modified: Sat, Dec 05, 2026 12:15:08 AM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiStandardSurface"
 		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
+requires "stereoCamera" "10.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 10 Pro v2009 (Build: 19045)";
-fileInfo "UUID" "C67F3FD2-4C77-BE70-846F-ED917094AE22";
+fileInfo "UUID" "96DD30A3-4465-5C1B-A87B-709304FDC44E";
 createNode transform -s -n "persp";
 	rename -uid "1B29BF54-4539-24E0-AD6B-669D8C568F0C";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 167.98982148852238 165.49429266948806 394.77515865296948 ;
-	setAttr ".r" -type "double3" -5.3999999999993902 380.79999999997193 -4.2528713665161005e-16 ;
+	setAttr ".t" -type "double3" 108.10101206342316 182.90745543151391 434.11703745227771 ;
+	setAttr ".r" -type "double3" -7.2000000000002951 366.79999999973069 -5.0048230771483765e-17 ;
 	setAttr ".rpt" -type "double3" 1.4207544447177713e-15 1.5091168050507917e-15 2.4359379351577299e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "4D42767D-4AD2-D8ED-88EC-089FF9A78552";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 397.23052958096133;
+	setAttr ".coi" 450.47091991189745;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -96,7 +97,7 @@ createNode mesh -n "main_bodyShape" -p "main_body";
 	setAttr ".uvst[0].uvsn" -type "string" "map1";
 	setAttr ".cuvs" -type "string" "map1";
 	setAttr ".dcc" -type "string" "Ambient+Diffuse";
-	setAttr -s 1025 ".pt";
+	setAttr -s 999 ".pt";
 	setAttr ".pt[0]" -type "float3" 0 1.5646219e-07 0 ;
 	setAttr ".pt[1]" -type "float3" 0 -1.7508864e-07 0 ;
 	setAttr ".pt[2]" -type "float3" 0 -1.1920929e-07 0 ;
@@ -81564,14 +81565,12 @@ createNode joint -n "Neck_jnt" -p "Spine_03_jnt";
 	setAttr ".radi" 2;
 createNode joint -n "L_Clav_jnt" -p "Spine_02_jnt";
 	rename -uid "128F02EA-4C14-9EFB-7D2C-4B956E89471B";
-	setAttr ".t" -type "double3" 26.428674074985963 -0.21327818101897478 23.160365141710127 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jo" -type "double3" 176.83470857736927 -89.381796709446661 -179.99999999999926 ;
 	setAttr ".radi" 2;
 createNode joint -n "L_arm_01_FK_jnt" -p "L_Clav_jnt";
 	rename -uid "480B7937-4031-F674-1345-498900E1E991";
-	setAttr ".t" -type "double3" 13.122532429426748 1.7763568394002505e-15 -5.6843418860808015e-14 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "xzy";
@@ -81579,7 +81578,6 @@ createNode joint -n "L_arm_01_FK_jnt" -p "L_Clav_jnt";
 	setAttr ".radi" 2;
 createNode joint -n "L_arm_02_FK_jnt" -p "L_arm_01_FK_jnt";
 	rename -uid "8C12C217-4386-084F-F34F-C69B8B5C7C44";
-	setAttr ".t" -type "double3" 39.414505987313071 -6.088465098036725e-15 -2.776653772687515e-15 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "xzy";
@@ -81587,100 +81585,63 @@ createNode joint -n "L_arm_02_FK_jnt" -p "L_arm_01_FK_jnt";
 	setAttr ".radi" 2;
 createNode joint -n "L_arm_03_FK_jnt" -p "L_arm_02_FK_jnt";
 	rename -uid "B4B7F18C-4E4E-BFF8-A751-B88CD6DAD144";
-	setAttr ".t" -type "double3" 34.348959286746094 1.8575697908563692e-15 -9.9078080760488662e-15 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".radi" 2;
+createNode parentConstraint -n "L_arm_03_FK_jnt_parentConstraint1" -p "L_arm_03_FK_jnt";
+	rename -uid "065B3DF2-4518-DF20-70D9-6489BB9372A0";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_03_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 39.957260137141368 0 0 ;
+	setAttr ".rst" -type "double3" 34.348959286746108 0 -2.8421709430404007e-14 ;
+	setAttr ".rsrr" -type "double3" 39.95726013714139 0 0 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_arm_03_FK_jnt_scaleConstraint1" -p "L_arm_03_FK_jnt";
+	rename -uid "CD174810-4D9B-EC6E-1B37-53A076B019AA";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_03_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode joint -n "L_hand_jnt" -p "L_arm_03_FK_jnt";
+	rename -uid "EBE48B87-49A0-9488-9EC0-F69C50109655";
+	setAttr ".t" -type "double3" 1.7763568394002505e-15 -1.7763568394002505e-14 2.8421709430404007e-14 ;
 	setAttr ".r" -type "double3" 39.957260137141404 0 0 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "xzy";
-	setAttr ".radi" 2;
-createNode joint -n "L_finger1_01_jnt" -p "L_arm_03_FK_jnt";
-	rename -uid "A2766055-4133-50A8-07E7-B88322F8D9AD";
-	setAttr ".t" -type "double3" 11.334110712901866 11.191829654197331 11.283965534397367 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" -164.45018394888612 -44.182930782855713 22.087278225211335 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger1_02_jnt" -p "L_finger1_01_jnt";
-	rename -uid "EE4BCF6E-44EF-9433-116B-91A2088B0D6C";
-	setAttr ".t" -type "double3" 6.5111623649670776 7.1054273576010019e-15 2.8421709430404007e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger2_01_jnt" -p "L_arm_03_FK_jnt";
-	rename -uid "7FD6F7BB-4907-F3D9-4988-B9BF9FF6CA5B";
-	setAttr ".t" -type "double3" 23.219746482243458 7.3110526950261345 1.0678844813852777 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 95.568923892035599 -18.789779555409361 -0.35416251451502623 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger2_02_jnt" -p "L_finger2_01_jnt";
-	rename -uid "7FF39D08-483B-B563-8A88-20BB97A8570A";
-	setAttr ".t" -type "double3" 6.9427009545708387 0 -2.4868995751603507e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 4.8682978549080262 5.6684833756549891 10.279547242071454 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger2_03_jnt" -p "L_finger2_02_jnt";
-	rename -uid "EC76ACB3-4668-F079-863C-F594E21DA4DB";
-	setAttr ".t" -type "double3" 4.7551717963461684 0 -1.4210854715202004e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger3_01_jnt" -p "L_arm_03_FK_jnt";
-	rename -uid "0190DE79-4625-C6BC-1454-8CBD1CB84E02";
-	setAttr ".t" -type "double3" 24.359859259588077 -0.53051738371445722 0.64934856319837309 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 92.229497283226095 -8.9932986129016985 -0.34868436003425923 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger3_02_jnt" -p "L_finger3_01_jnt";
-	rename -uid "21D2E70D-4B51-D738-3A7E-5D9D449CAF33";
-	setAttr ".t" -type "double3" 7.238951208335008 2.8421709430404007e-14 -2.8421709430404007e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 0.88326093146308204 0.63331940379466067 23.392879206536751 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger3_03_jnt" -p "L_finger3_02_jnt";
-	rename -uid "D0053E04-4A06-4E81-F5DC-47AB140386EB";
-	setAttr ".t" -type "double3" 5.1173526676347336 -2.8421709430404007e-14 2.1316282072803006e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jo" -type "double3" 37.429906702283724 -7.1027961452791732 0 ;
-	setAttr ".radi" 1.0809735116854013;
-createNode joint -n "L_finger4_01_jnt" -p "L_arm_03_FK_jnt";
-	rename -uid "A3FE2DB4-4052-49AE-06D0-3C976FD29BEA";
-	setAttr ".t" -type "double3" 22.861888482692038 -6.8764980209647959 2.4784772895440597 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 70.606893538766656 -13.222965510695527 -8.199671517315668 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger4_02_jnt" -p "L_finger4_01_jnt";
-	rename -uid "900F1D71-4DDD-CCDB-B8C1-5190078F1399";
-	setAttr ".t" -type "double3" 5.212590946561928 -5.6843418860808015e-14 -4.2632564145606011e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 1.6978444887350588 -5.5806383265271755 14.423411632211371 ;
-	setAttr ".radi" 2;
-createNode joint -n "L_finger4_03_jnt" -p "L_finger4_02_jnt";
-	rename -uid "97525FAA-406C-CC58-C652-928017F7EBFE";
-	setAttr ".t" -type "double3" 5.1997904153528367 -2.8421709430404007e-14 2.8421709430404007e-14 ;
-	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
-	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".radi" 0.99390016843639317;
-createNode joint -n "L_finger5_01_jnt" -p "L_arm_03_FK_jnt";
+	setAttr ".jo" -type "double3" -39.957260137141368 -2.3854160110976384e-15 3.1805546814635176e-15 ;
+	setAttr ".radi" 3;
+createNode joint -n "L_finger5_01_jnt" -p "L_hand_jnt";
 	rename -uid "EFA489B4-456B-B47D-849F-85B3221049AB";
-	setAttr ".t" -type "double3" 19.450924154654288 -11.919936675926362 6.2167303809617067 ;
+	setAttr ".t" -type "double3" 19.450924154654288 -11.919936675926355 6.2167303809617067 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "xzy";
-	setAttr ".jo" -type "double3" 73.491830582309731 -32.830612413861878 -14.037141600495104 ;
+	setAttr ".jo" -type "double3" 73.491830582309731 -32.830612413861878 -14.037141600495099 ;
 	setAttr ".radi" 2;
 createNode joint -n "L_finger5_02_jnt" -p "L_finger5_01_jnt";
 	rename -uid "806B7A51-4F64-866C-39C0-AF8A2D2A48F9";
@@ -81698,12 +81659,233 @@ createNode joint -n "L_finger5_03_jnt" -p "L_finger5_02_jnt";
 	setAttr ".jot" -type "string" "none";
 	setAttr ".jo" -type "double3" -16.761309168443159 0 0 ;
 	setAttr ".radi" 2;
+createNode joint -n "L_finger4_01_jnt" -p "L_hand_jnt";
+	rename -uid "A3FE2DB4-4052-49AE-06D0-3C976FD29BEA";
+	setAttr ".t" -type "double3" 22.861888482692024 -6.8764980209647923 2.4784772895440597 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 70.60689353876667 -13.222965510695529 -8.1996715173156591 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger4_02_jnt" -p "L_finger4_01_jnt";
+	rename -uid "900F1D71-4DDD-CCDB-B8C1-5190078F1399";
+	setAttr ".t" -type "double3" 5.212590946561928 -5.6843418860808015e-14 -4.2632564145606011e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 1.6978444887350588 -5.5806383265271755 14.423411632211371 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger4_03_jnt" -p "L_finger4_02_jnt";
+	rename -uid "97525FAA-406C-CC58-C652-928017F7EBFE";
+	setAttr ".t" -type "double3" 5.1997904153528367 -2.8421709430404007e-14 2.8421709430404007e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".radi" 0.99390016843639317;
+createNode joint -n "L_finger3_01_jnt" -p "L_hand_jnt";
+	rename -uid "0190DE79-4625-C6BC-1454-8CBD1CB84E02";
+	setAttr ".t" -type "double3" 24.359859259588049 -0.53051738371446078 0.64934856319834466 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 92.229497283226095 -8.9932986129016985 -0.34868436003425352 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger3_02_jnt" -p "L_finger3_01_jnt";
+	rename -uid "21D2E70D-4B51-D738-3A7E-5D9D449CAF33";
+	setAttr ".t" -type "double3" 7.238951208335008 2.8421709430404007e-14 -2.8421709430404007e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 0.88326093146308216 0.63331940379466067 23.392879206536751 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger3_03_jnt" -p "L_finger3_02_jnt";
+	rename -uid "D0053E04-4A06-4E81-F5DC-47AB140386EB";
+	setAttr ".t" -type "double3" 5.1173526676347336 -2.8421709430404007e-14 2.1316282072803006e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jo" -type "double3" 37.429906702283724 -7.1027961452791732 0 ;
+	setAttr ".radi" 1.0809735116854013;
+createNode joint -n "L_finger2_01_jnt" -p "L_hand_jnt";
+	rename -uid "7FD6F7BB-4907-F3D9-4988-B9BF9FF6CA5B";
+	setAttr ".t" -type "double3" 23.219746482243444 7.3110526950261381 1.0678844813852777 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 95.568923892035627 -18.789779555409361 -0.35416251451502795 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger2_02_jnt" -p "L_finger2_01_jnt";
+	rename -uid "7FF39D08-483B-B563-8A88-20BB97A8570A";
+	setAttr ".t" -type "double3" 6.9427009545708387 0 -2.4868995751603507e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" 4.8682978549080262 5.6684833756549891 10.279547242071454 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger2_03_jnt" -p "L_finger2_02_jnt";
+	rename -uid "EC76ACB3-4668-F079-863C-F594E21DA4DB";
+	setAttr ".t" -type "double3" 4.7551717963461684 0 -1.4210854715202004e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger1_01_jnt" -p "L_hand_jnt";
+	rename -uid "A2766055-4133-50A8-07E7-B88322F8D9AD";
+	setAttr ".t" -type "double3" 11.334110712901847 11.191829654197338 11.283965534397339 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" -164.45018394888612 -44.182930782855706 22.087278225211339 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_finger1_02_jnt" -p "L_finger1_01_jnt";
+	rename -uid "EE4BCF6E-44EF-9433-116B-91A2088B0D6C";
+	setAttr ".t" -type "double3" 6.5111623649670776 7.1054273576010019e-15 2.8421709430404007e-14 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".radi" 2;
+createNode parentConstraint -n "L_arm_02_FK_jnt_parentConstraint1" -p "L_arm_02_FK_jnt";
+	rename -uid "89C2036A-45CC-9663-B027-36BE210B209F";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_02_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 1.5157330903849571e-14 -6.3611093629270327e-15 -3.9384212266559961e-15 ;
+	setAttr ".rst" -type "double3" 39.414505987313078 7.1054273576010019e-15 -2.8421709430404007e-14 ;
+	setAttr ".rsrr" -type "double3" 2.6469420893976649e-14 2.385416011097638e-15 -2.0748149679859653e-15 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_arm_02_FK_jnt_scaleConstraint1" -p "L_arm_02_FK_jnt";
+	rename -uid "590806CD-4910-E581-DC93-65846A309427";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_02_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode parentConstraint -n "L_arm_01_FK_jnt_parentConstraint1" -p "L_arm_01_FK_jnt";
+	rename -uid "0B1B4FAF-4F6F-6566-0F18-73B4DE2DE565";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_01_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 2.4748691115137986e-14 -3.9197851640692949e-14 8.7465253740246624e-15 ;
+	setAttr ".rst" -type "double3" 13.122532429426762 -1.7763568394002505e-15 -5.6843418860808015e-14 ;
+	setAttr ".rsrr" -type "double3" 2.3754767777180639e-14 -3.9173003557244017e-14 8.5477407064331924e-15 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_arm_01_FK_jnt_scaleConstraint1" -p "L_arm_01_FK_jnt";
+	rename -uid "CD6E4FDF-492E-BB7C-9597-38AC3845FC9A";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_arm_01_FK_ctrlW0" -dv 1 -min 0 
+		-at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
+createNode joint -n "L_arm_01_IK_jnt" -p "L_Clav_jnt";
+	rename -uid "E0422523-4057-2982-1DC9-C3BB57985180";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 13.122532429426748 1.7763568394002505e-15 -5.6843418860808015e-14 ;
+	setAttr ".r" -type "double3" -1.8782620634549973e-06 9.0264905323453909e-07 -1.7587778460740893e-07 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" -6.7108558614579934 -43.729123761925997 4.6499719033455529 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_arm_02_IK_jnt" -p "L_arm_01_IK_jnt";
+	rename -uid "5736EA37-458E-4271-0FA3-2D9DBCD82DAB";
+	setAttr ".t" -type "double3" 39.414505987313071 -6.088465098036725e-15 -2.776653772687515e-15 ;
+	setAttr ".r" -type "double3" 5.6720318739381242e-29 -3.3071094409519099e-14 1.9057281097576488e-13 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".jo" -type "double3" -20.238221086806679 3.7004550823853872 19.38592057509776 ;
+	setAttr ".radi" 2;
+createNode joint -n "L_arm_03_IK_jnt" -p "L_arm_02_IK_jnt";
+	rename -uid "04B8DD96-48B3-B6B0-0C86-C8B39A287200";
+	setAttr ".t" -type "double3" 34.348959286746094 1.8575697908563692e-15 -9.9078080760488662e-15 ;
+	setAttr ".r" -type "double3" 39.957260137141404 0 0 ;
+	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
+	setAttr ".mxrl" -type "double3" 360 360 360 ;
+	setAttr ".jot" -type "string" "xzy";
+	setAttr ".radi" 2;
+createNode ikEffector -n "effector1" -p "L_arm_02_IK_jnt";
+	rename -uid "78A8E3E7-4915-5B76-6717-F09BD4DB525E";
+	setAttr ".v" no;
+	setAttr ".hd" yes;
+createNode parentConstraint -n "L_Clav_jnt_parentConstraint1" -p "L_Clav_jnt";
+	rename -uid "A6CEA5F3-4C92-9FC9-277D-D4A39827D4F6";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Clav_ctrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr ".lr" -type "double3" 4.4507887073730088e-13 -1.9580289757759842e-14 1.7691835415640735e-14 ;
+	setAttr ".rst" -type "double3" 26.428674074985935 -0.21327818101897122 23.160365141710116 ;
+	setAttr ".rsrr" -type "double3" 4.192368639504098e-13 -1.9580289757759839e-14 1.7493050748049271e-14 ;
+	setAttr -k on ".w0";
+createNode scaleConstraint -n "L_Clav_jnt_scaleConstraint1" -p "L_Clav_jnt";
+	rename -uid "4E14862C-4AE2-EB1B-C7B2-BAB7DF2F6D12";
+	addAttr -dcb 0 -ci true -k true -sn "w0" -ln "L_Clav_ctrlW0" -dv 1 -min 0 -at "double";
+	setAttr -k on ".nds";
+	setAttr -k off ".v";
+	setAttr -k off ".tx";
+	setAttr -k off ".ty";
+	setAttr -k off ".tz";
+	setAttr -k off ".rx";
+	setAttr -k off ".ry";
+	setAttr -k off ".rz";
+	setAttr -k off ".sx";
+	setAttr -k off ".sy";
+	setAttr -k off ".sz";
+	setAttr ".erp" yes;
+	setAttr -k on ".w0";
 createNode joint -n "R_Clav_jnt" -p "Spine_02_jnt";
 	rename -uid "4B465B55-4284-927D-49A6-DB9B9A9A4B5D";
 	setAttr ".t" -type "double3" 26.922506299604294 -0.2132913358285613 -22.584736411405171 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".jo" -type "double3" -3.1652914226298501 -89.381796709446647 179.99999999999966 ;
+	setAttr ".jo" -type "double3" -3.1652914226298501 -89.381796709446661 179.99999999999966 ;
 	setAttr ".radi" 2;
 createNode joint -n "R_arm_01_FK_jnt" -p "R_Clav_jnt";
 	rename -uid "ACCC5F16-425B-58D6-2FEF-E5B260D0C75D";
@@ -81835,7 +82017,7 @@ createNode joint -n "R_finger5_03_jnt" -p "R_finger5_02_jnt";
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "none";
-	setAttr ".jo" -type "double3" -16.761309168442743 -1.2647674221760942e-14 2.2732781923768778e-15 ;
+	setAttr ".jo" -type "double3" -16.761309168442743 -1.2647674221760943e-14 2.2732781923768778e-15 ;
 	setAttr ".radi" 2;
 createNode parentConstraint -n "Spine_02_jnt_parentConstraint1" -p "Spine_02_jnt";
 	rename -uid "8E195B57-4D33-D03C-EB1F-A695297E2E10";
@@ -81852,7 +82034,7 @@ createNode parentConstraint -n "Spine_02_jnt_parentConstraint1" -p "Spine_02_jnt
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 9.2955127177245486e-15 9.0664444484296941e-15 -1.130898397969596e-14 ;
+	setAttr ".lr" -type "double3" 5.8975373060828604e-15 2.2030931987910862e-14 -1.8417088851306566e-14 ;
 	setAttr ".rst" -type "double3" 28.571397517949606 -6.0529453061241263 0.37486957397572396 ;
 	setAttr ".rsrr" -type "double3" 1.0092980895913766e-14 9.0229603023940597e-15 -1.2102569644846282e-14 ;
 	setAttr -k on ".w0";
@@ -81887,7 +82069,7 @@ createNode parentConstraint -n "Spine_01_jnt_parentConstraint1" -p "Spine_01_jnt
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 6.3611093629270335e-15 6.3611093629270335e-15 6.3611093629270335e-15 ;
+	setAttr ".lr" -type "double3" -2.8249000307521015e-30 2.5444437451708134e-14 -1.2722218725854067e-14 ;
 	setAttr ".rst" -type "double3" -2.7755575615628914e-17 0 -4.4408920985006262e-16 ;
 	setAttr ".rsrr" -type "double3" 6.3611093629270335e-15 6.3611093629270335e-15 6.3611093629270335e-15 ;
 	setAttr -k on ".w0";
@@ -81993,7 +82175,7 @@ createNode nurbsCurve -n "Spine_01_ctrlShape" -p "Spine_01_ctrl";
 createNode transform -n "Spine_02_ctrl_grp" -p "Spine_01_ctrl";
 	rename -uid "CD2F4B93-4385-C4E7-50A4-13A91C7CF958";
 	setAttr ".t" -type "double3" 28.571397517949606 -6.0529453061241281 0.37486957397573029 ;
-	setAttr ".r" -type "double3" -2.3346737799051551 0.47032398666684472 1.3547835769341261 ;
+	setAttr ".r" -type "double3" -2.3346737799051551 0.47032398666684472 1.3547835769341263 ;
 createNode transform -n "Spine_02_ctrl" -p "Spine_02_ctrl_grp";
 	rename -uid "322B41EA-4A96-74DD-6B6C-D3A07EAAF444";
 	setAttr ".rp" -type "double3" 0 1.7763568394002505e-15 0 ;
@@ -82005,97 +82187,117 @@ createNode nurbsCurve -n "Spine_02_ctrlShape" -p "Spine_02_ctrl";
 	setAttr -s 11 ".cp[1:10]" -type "double3" -12.156553155503865 8.2182943419811734e-14 
 		7.1054273576010019e-15 0 0 0 0 0 0 0 0 0 -12.156553155503866 8.2182943419811721e-14 
 		1.4210854715202004e-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0;
-createNode transform -n "group2";
+createNode transform -n "L_Clav_ctrl_grp" -p "Spine_02_ctrl";
 	rename -uid "A1EFB701-4586-74F0-26F3-189C74F63B65";
-createNode transform -n "nurbsCircle1" -p "group2";
+	setAttr ".t" -type "double3" 26.428674074985935 -0.21327818101896057 23.16036514171013 ;
+	setAttr ".r" -type "double3" 176.83470857737203 -89.381796709446633 179.9999999999981 ;
+	setAttr ".s" -type "double3" 0.99999999999999967 0.99999999999999989 0.99999999999999978 ;
+createNode transform -n "L_Clav_ctrl" -p "L_Clav_ctrl_grp";
 	rename -uid "1DC2DA82-4C47-D246-415C-DD848C1F0F7C";
-createNode nurbsCurve -n "nurbsCircleShape1" -p "|group2|nurbsCircle1";
+	setAttr ".rp" -type "double3" -3.5527136788005009e-15 0 2.8421709430404007e-14 ;
+	setAttr ".sp" -type "double3" -3.5527136788005009e-15 0 2.8421709430404007e-14 ;
+createNode nurbsCurve -n "L_Clav_ctrlShape" -p "L_Clav_ctrl";
 	rename -uid "79BA199D-4375-6244-5583-E18313065BD1";
 	setAttr -k off ".v";
 	setAttr ".cc" -type "nurbsCurve" 
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
+		11.157031127121931 -10.291433203562152 -16.623074391433295
+		11.157653405927631 -0.00062598203074845486 -15.8903732755184
+		11.158245752940655 11.358347837844693 -17.286999642349475
+		0.0013959222147034646 24.881251358830859 -10.939977000556603
+		-5.8374642554320078 11.359301354563549 -27.544690062579299
+		-6.3063313809907031 0.00035380648436119126 -28.941316429409977
+		-5.8385567021624247 -8.1127304005739678 -26.646926983550781
+		-0.0010189020021362264 -18.161152930233904 -11.837872982033019
+		11.157031127121931 -10.291433203562152 -16.623074391433295
+		11.157653405927631 -0.00062598203074845486 -15.8903732755184
+		11.158245752940655 11.358347837844693 -17.286999642349475
 		;
-createNode transform -n "group3";
+createNode transform -n "L_arm_01_FK_ctrl_grp" -p "L_Clav_ctrl";
 	rename -uid "9579BDD8-4737-259E-D1F3-929BD44460C7";
-createNode transform -n "nurbsCircle1" -p "group3";
+	setAttr ".t" -type "double3" 13.12253242942673 -8.8817841970012523e-16 0 ;
+	setAttr ".r" -type "double3" -6.7108558614580804 -43.729123761925997 4.6499719033456133 ;
+	setAttr ".s" -type "double3" 0.99999999999999978 0.99999999999999989 0.99999999999999989 ;
+createNode transform -n "L_arm_01_FK_ctrl" -p "L_arm_01_FK_ctrl_grp";
 	rename -uid "47EB624E-44F7-F58F-5787-BB860922590E";
-createNode nurbsCurve -n "nurbsCircleShape1" -p "|group3|nurbsCircle1";
+	setAttr ".rp" -type "double3" 0 -1.7763568394002505e-15 -2.8421709430404007e-14 ;
+	setAttr ".sp" -type "double3" 0 -1.7763568394002505e-15 -2.8421709430404007e-14 ;
+createNode nurbsCurve -n "L_arm_01_FK_ctrlShape" -p "L_arm_01_FK_ctrl";
 	rename -uid "EC8943DC-436E-7759-4BFF-20877EDB9A2C";
 	setAttr -k off ".v";
 	setAttr ".cc" -type "nurbsCurve" 
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
+		-5.7800284775227043e-15 -15.097100070694042 -15.097100070694044
+		1.3073425237810789e-15 -1.3073425237810801e-15 -21.350523672479319
+		7.628890005320978e-15 15.097100070694042 -15.09710007069404
+		9.4815371875964011e-15 21.350523672479326 -1.106814917401278e-15
+		5.780028477522705e-15 15.097100070694042 15.097100070694042
+		-1.3073425237810793e-15 2.1386965585640093e-15 21.350523672479333
+		-7.628890005320978e-15 -15.097100070694042 15.09710007069404
+		-9.4815371875964011e-15 -21.350523672479326 2.9115633748194949e-15
+		-5.7800284775227043e-15 -15.097100070694042 -15.097100070694044
+		1.3073425237810789e-15 -1.3073425237810801e-15 -21.350523672479319
+		7.628890005320978e-15 15.097100070694042 -15.09710007069404
 		;
-createNode transform -n "group4";
+createNode transform -n "L_arm_02_FK_ctrl_grp" -p "L_arm_01_FK_ctrl";
 	rename -uid "7186CB1D-4A16-D8C8-A033-C888D7C3EDCB";
-createNode transform -n "nurbsCircle1" -p "group4";
+	setAttr ".t" -type "double3" 39.414505987313063 -1.5987211554602254e-14 -5.6843418860808015e-14 ;
+	setAttr ".r" -type "double3" -20.238221086806675 3.7004550823854134 19.385920575097746 ;
+	setAttr ".s" -type "double3" 1.0000000000000002 0.99999999999999989 1.0000000000000002 ;
+createNode transform -n "L_arm_02_FK_ctrl" -p "L_arm_02_FK_ctrl_grp";
 	rename -uid "653BD8EC-4C40-BA75-DBC2-E8A95C87B7FD";
-createNode nurbsCurve -n "nurbsCircleShape1" -p "|group4|nurbsCircle1";
+	setAttr ".rp" -type "double3" 7.1054273576010019e-15 1.4210854715202004e-14 0 ;
+	setAttr ".sp" -type "double3" 7.1054273576010019e-15 1.4210854715202004e-14 0 ;
+createNode nurbsCurve -n "L_arm_02_FK_ctrlShape" -p "L_arm_02_FK_ctrl";
 	rename -uid "AD296E3A-40F7-E1DC-9D1C-D490256ADA0F";
 	setAttr -k off ".v";
 	setAttr ".cc" -type "nurbsCurve" 
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
+		-3.7195428105345063 -13.262673576526126 -13.774378719814672
+		8.263931882257702e-16 -1.470585312867679e-15 -19.479913198825251
+		3.7195428105345081 13.262673576526126 -13.774378719814669
+		5.2602278884852405 18.756252845250533 -1.0098421401219952e-15
+		3.7195428105345063 13.262673576526126 13.774378719814671
+		-6.2156862532257608e-16 2.2009227378183939e-15 19.479913198825262
+		-3.7195428105345081 -13.262673576526126 13.774378719814669
+		-5.2602278884852405 -18.756252845250533 2.6564688849983716e-15
+		-3.7195428105345063 -13.262673576526126 -13.774378719814672
+		8.263931882257702e-16 -1.470585312867679e-15 -19.479913198825251
+		3.7195428105345081 13.262673576526126 -13.774378719814669
 		;
-createNode transform -n "group5";
+createNode transform -n "L_arm_03_FK_ctrl_grp" -p "L_arm_02_FK_ctrl";
 	rename -uid "0C0825E8-489F-23E9-2A0E-04AB84DD695D";
-createNode transform -n "nurbsCircle1" -p "group5";
+	setAttr ".t" -type "double3" 34.348959286746108 4.2632564145606011e-14 -2.8421709430404007e-14 ;
+	setAttr ".r" -type "double3" 39.957260137141368 0 0 ;
+	setAttr ".s" -type "double3" 0.99999999999999978 1 1.0000000000000002 ;
+createNode transform -n "L_arm_03_FK_ctrl" -p "L_arm_03_FK_ctrl_grp";
 	rename -uid "1C8C7E45-44DD-D47D-80EC-968F1CFCF8ED";
-createNode nurbsCurve -n "nurbsCircleShape1" -p "|group5|nurbsCircle1";
+	setAttr ".rp" -type "double3" 5.3290705182007514e-15 -3.5527136788005009e-15 -2.8421709430404007e-14 ;
+	setAttr ".sp" -type "double3" 5.3290705182007514e-15 -3.5527136788005009e-15 -2.8421709430404007e-14 ;
+createNode nurbsCurve -n "L_arm_03_FK_ctrlShape" -p "L_arm_03_FK_ctrl";
 	rename -uid "5F186073-407D-9FE5-B797-BFB29D1B9C94";
 	setAttr -k off ".v";
 	setAttr ".cc" -type "nurbsCurve" 
 		3 8 2 no 3
 		13 -2 -1 0 1 2 3 4 5 6 7 8 9 10
 		11
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
-		-1.1081941875543881 3.5177356190060272e-33 -5.7448982375248304e-17
-		-0.78361162489122449 -4.7982373409884725e-17 0.78361162489122449
-		-1.1100856969603225e-16 -6.7857323231109171e-17 1.1081941875543884
-		0.78361162489122449 -4.7982373409884719e-17 0.78361162489122438
-		1.1081941875543881 -9.2536792101100989e-33 1.511240500779959e-16
-		0.78361162489122449 4.7982373409884731e-17 -0.7836116248912246
-		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
-		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
+		-4.4429776861954366e-15 -11.604800737781433 -11.604800737781435
+		1.0049247480287945e-15 -1.0049247480287953e-15 -16.411666592007798
+		5.8641558940221242e-15 11.604800737781433 -11.604800737781432
+		7.2882440491674144e-15 16.411666592007801 -8.5078369421282954e-16
+		4.4429776861954366e-15 11.604800737781433 11.604800737781433
+		-1.0049247480287949e-15 1.6439678669741536e-15 16.411666592007805
+		-5.8641558940221242e-15 -11.604800737781433 11.604800737781432
+		-7.2882440491674144e-15 -16.411666592007801 2.2380531785565206e-15
+		-4.4429776861954366e-15 -11.604800737781433 -11.604800737781435
+		1.0049247480287945e-15 -1.0049247480287953e-15 -16.411666592007798
+		5.8641558940221242e-15 11.604800737781433 -11.604800737781432
 		;
 createNode transform -n "group6";
 	rename -uid "880F55C2-4EF3-5EAC-B5B3-E18BD3745084";
@@ -82350,8 +82552,13 @@ createNode nurbsCurve -n "nurbsCircleShape1" -p "|group16|nurbsCircle1";
 		6.7857323231109122e-17 6.7857323231109122e-17 -1.1081941875543877
 		-0.78361162489122449 4.7982373409884719e-17 -0.78361162489122438
 		;
+createNode ikHandle -n "ikHandle1";
+	rename -uid "07D04DC3-46E0-A414-AF82-FF9D4AA77EED";
+	setAttr ".t" -type "double3" 89.467651625934408 143.86140468048347 12.265199566156078 ;
+	setAttr ".pv" -type "double3" -0.081432127100130203 -0.61123561884911048 -1.9025666419145955 ;
+	setAttr ".roc" yes;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "0EE54EF9-458C-AF6F-D51B-7097A9F1B1A7";
+	rename -uid "503E4915-4D2F-DFAF-08CA-268D23FC7C4D";
 	setAttr -s 7 ".lnk";
 	setAttr -s 7 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
@@ -82361,11 +82568,11 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "F2C5D5C4-4036-4D54-5DEA-67AC93D1AE83";
+	rename -uid "BCC0E634-4243-2007-5AC2-F0825BC91434";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "A4432877-4B4A-5978-4242-BFB314030944";
+	rename -uid "5ABC7021-404D-F2D0-0ADC-759AC9A54135";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "92088E1A-43A8-1F34-0054-0693CAAF4265";
+	rename -uid "27CED3D0-42E1-9AFE-25D8-FEAAE0A197A3";
 	setAttr ".cdl" 1;
 	setAttr -s 2 ".dli[1]"  1;
 	setAttr -s 2 ".dli";
@@ -82373,7 +82580,7 @@ createNode displayLayer -n "defaultLayer";
 	rename -uid "6B689CC2-4257-6E40-C8A5-59B5CBD1A7E6";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "100884C9-40F6-D71D-BF4A-298E3489ED0F";
+	rename -uid "8E2448F0-4F4E-472E-29E3-429A52062030";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "34B94DD3-49E5-ADD1-5864-27BBDCE51060";
 	setAttr ".g" yes;
@@ -82457,17 +82664,17 @@ createNode script -n "uiConfigurationScriptNode";
 		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
 		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
 		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
-		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 555\n            -height 330\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
+		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
 		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n"
 		+ "            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n"
 		+ "            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n"
-		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 555\n            -height 330\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"wireframe\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 1\n"
+		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"wireframe\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 1\n"
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
-		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 555\n            -height 330\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
 		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"wireframe\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 1\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1117\n            -height 707\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1218\n            -height 707\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n"
 		+ "            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n"
 		+ "            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n"
@@ -82495,8 +82702,8 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n"
 		+ "                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n"
 		+ "        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap true\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 707\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1117\\n    -height 707\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1218\\n    -height 707\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"wireframe\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 1\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1218\\n    -height 707\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -82519,8 +82726,8 @@ createNode groupParts -n "groupParts2";
 	setAttr ".ic" -type "componentList" 23 "f[1112:1291]" "f[1294:1396]" "f[1721:1768]" "f[1772:1788]" "f[1790:1792]" "f[1794:1807]" "f[1809:1810]" "f[1812:1856]" "f[1864:1922]" "f[1925:1926]" "f[1953:1961]" "f[1967:1976]" "f[2082:2098]" "f[2102:2158]" "f[7879:7943]" "f[10131:10157]" "f[10159:10160]" "f[10163]" "f[10196:10201]" "f[10209:10218]" "f[10226:10236]" "f[10246:10267]" "f[10304:10339]";
 createNode displayLayer -n "Geo";
 	rename -uid "12CF8638-428B-2CAE-BB26-3380E055BA4C";
-	setAttr ".dt" 2;
-	setAttr ".c" 6;
+	setAttr ".dt" 1;
+	setAttr ".c" 7;
 	setAttr ".ufem" -type "stringArray" 0  ;
 	setAttr ".do" 1;
 createNode makeNurbCircle -n "makeNurbCircle1";
@@ -82540,10 +82747,10 @@ createNode transformGeometry -n "transformGeometry2";
 	setAttr ".txf" -type "matrix" -1.946256389003105e-14 43.825797741409154 0 0 -43.825797741409154 -1.946256389003105e-14 0 0
 		 0 0 43.825797741409154 0 0 0 0 1;
 createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
-	rename -uid "B268823B-4693-47E2-61D0-74A2ADDC0CF5";
+	rename -uid "84D569AF-43F7-77A0-ADC9-95B2D694FD75";
 	setAttr ".tgi[0].tn" -type "string" "Untitled_1";
-	setAttr ".tgi[0].vl" -type "double2" -881.74599670859379 -220.47618171525423 ;
-	setAttr ".tgi[0].vh" -type "double2" 892.64546717495875 526.19045528154606 ;
+	setAttr ".tgi[0].vl" -type "double2" -882.14282208965096 -42.843121808011801 ;
+	setAttr ".tgi[0].vh" -type "double2" 944.5966725917425 725.85164646917747 ;
 	setAttr -s 2 ".tgi[0].ni";
 	setAttr ".tgi[0].ni[0].x" -264.28570556640625;
 	setAttr ".tgi[0].ni[0].y" 468.57144165039062;
@@ -82551,6 +82758,8 @@ createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
 	setAttr ".tgi[0].ni[1].x" 84.285713195800781;
 	setAttr ".tgi[0].ni[1].y" 468.57144165039062;
 	setAttr ".tgi[0].ni[1].nvs" 1923;
+createNode ikRPsolver -n "ikRPsolver";
+	rename -uid "AC9FEC31-4076-8360-F455-128C7764F26E";
 select -ne :time1;
 	setAttr ".o" 0;
 select -ne :hardwareRenderingGlobals;
@@ -82640,23 +82849,150 @@ connectAttr "Spine_02_jnt_parentConstraint1.crz" "Spine_02_jnt.rz";
 connectAttr "Spine_02_jnt.s" "Spine_03_jnt.is";
 connectAttr "Spine_03_jnt.s" "Neck_jnt.is";
 connectAttr "Spine_02_jnt.s" "L_Clav_jnt.is";
+connectAttr "L_Clav_jnt_scaleConstraint1.csx" "L_Clav_jnt.sx";
+connectAttr "L_Clav_jnt_scaleConstraint1.csy" "L_Clav_jnt.sy";
+connectAttr "L_Clav_jnt_scaleConstraint1.csz" "L_Clav_jnt.sz";
+connectAttr "L_Clav_jnt_parentConstraint1.ctx" "L_Clav_jnt.tx";
+connectAttr "L_Clav_jnt_parentConstraint1.cty" "L_Clav_jnt.ty";
+connectAttr "L_Clav_jnt_parentConstraint1.ctz" "L_Clav_jnt.tz";
+connectAttr "L_Clav_jnt_parentConstraint1.crx" "L_Clav_jnt.rx";
+connectAttr "L_Clav_jnt_parentConstraint1.cry" "L_Clav_jnt.ry";
+connectAttr "L_Clav_jnt_parentConstraint1.crz" "L_Clav_jnt.rz";
 connectAttr "L_Clav_jnt.s" "L_arm_01_FK_jnt.is";
+connectAttr "L_arm_01_FK_jnt_scaleConstraint1.csx" "L_arm_01_FK_jnt.sx";
+connectAttr "L_arm_01_FK_jnt_scaleConstraint1.csy" "L_arm_01_FK_jnt.sy";
+connectAttr "L_arm_01_FK_jnt_scaleConstraint1.csz" "L_arm_01_FK_jnt.sz";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.ctx" "L_arm_01_FK_jnt.tx";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.cty" "L_arm_01_FK_jnt.ty";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.ctz" "L_arm_01_FK_jnt.tz";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.crx" "L_arm_01_FK_jnt.rx";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.cry" "L_arm_01_FK_jnt.ry";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.crz" "L_arm_01_FK_jnt.rz";
 connectAttr "L_arm_01_FK_jnt.s" "L_arm_02_FK_jnt.is";
+connectAttr "L_arm_02_FK_jnt_scaleConstraint1.csx" "L_arm_02_FK_jnt.sx";
+connectAttr "L_arm_02_FK_jnt_scaleConstraint1.csy" "L_arm_02_FK_jnt.sy";
+connectAttr "L_arm_02_FK_jnt_scaleConstraint1.csz" "L_arm_02_FK_jnt.sz";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.ctx" "L_arm_02_FK_jnt.tx";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.cty" "L_arm_02_FK_jnt.ty";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.ctz" "L_arm_02_FK_jnt.tz";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.crx" "L_arm_02_FK_jnt.rx";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.cry" "L_arm_02_FK_jnt.ry";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.crz" "L_arm_02_FK_jnt.rz";
 connectAttr "L_arm_02_FK_jnt.s" "L_arm_03_FK_jnt.is";
-connectAttr "L_arm_03_FK_jnt.s" "L_finger1_01_jnt.is";
-connectAttr "L_finger1_01_jnt.s" "L_finger1_02_jnt.is";
-connectAttr "L_arm_03_FK_jnt.s" "L_finger2_01_jnt.is";
-connectAttr "L_finger2_01_jnt.s" "L_finger2_02_jnt.is";
-connectAttr "L_finger2_02_jnt.s" "L_finger2_03_jnt.is";
-connectAttr "L_arm_03_FK_jnt.s" "L_finger3_01_jnt.is";
-connectAttr "L_finger3_01_jnt.s" "L_finger3_02_jnt.is";
-connectAttr "L_finger3_02_jnt.s" "L_finger3_03_jnt.is";
-connectAttr "L_arm_03_FK_jnt.s" "L_finger4_01_jnt.is";
-connectAttr "L_finger4_01_jnt.s" "L_finger4_02_jnt.is";
-connectAttr "L_finger4_02_jnt.s" "L_finger4_03_jnt.is";
-connectAttr "L_arm_03_FK_jnt.s" "L_finger5_01_jnt.is";
+connectAttr "L_arm_03_FK_jnt_scaleConstraint1.csx" "L_arm_03_FK_jnt.sx";
+connectAttr "L_arm_03_FK_jnt_scaleConstraint1.csy" "L_arm_03_FK_jnt.sy";
+connectAttr "L_arm_03_FK_jnt_scaleConstraint1.csz" "L_arm_03_FK_jnt.sz";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.ctx" "L_arm_03_FK_jnt.tx";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.cty" "L_arm_03_FK_jnt.ty";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.ctz" "L_arm_03_FK_jnt.tz";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.crx" "L_arm_03_FK_jnt.rx";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.cry" "L_arm_03_FK_jnt.ry";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.crz" "L_arm_03_FK_jnt.rz";
+connectAttr "L_arm_03_FK_jnt.ro" "L_arm_03_FK_jnt_parentConstraint1.cro";
+connectAttr "L_arm_03_FK_jnt.pim" "L_arm_03_FK_jnt_parentConstraint1.cpim";
+connectAttr "L_arm_03_FK_jnt.rp" "L_arm_03_FK_jnt_parentConstraint1.crp";
+connectAttr "L_arm_03_FK_jnt.rpt" "L_arm_03_FK_jnt_parentConstraint1.crt";
+connectAttr "L_arm_03_FK_jnt.jo" "L_arm_03_FK_jnt_parentConstraint1.cjo";
+connectAttr "L_arm_03_FK_ctrl.t" "L_arm_03_FK_jnt_parentConstraint1.tg[0].tt";
+connectAttr "L_arm_03_FK_ctrl.rp" "L_arm_03_FK_jnt_parentConstraint1.tg[0].trp";
+connectAttr "L_arm_03_FK_ctrl.rpt" "L_arm_03_FK_jnt_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_arm_03_FK_ctrl.r" "L_arm_03_FK_jnt_parentConstraint1.tg[0].tr";
+connectAttr "L_arm_03_FK_ctrl.ro" "L_arm_03_FK_jnt_parentConstraint1.tg[0].tro";
+connectAttr "L_arm_03_FK_ctrl.s" "L_arm_03_FK_jnt_parentConstraint1.tg[0].ts";
+connectAttr "L_arm_03_FK_ctrl.pm" "L_arm_03_FK_jnt_parentConstraint1.tg[0].tpm";
+connectAttr "L_arm_03_FK_jnt_parentConstraint1.w0" "L_arm_03_FK_jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_arm_03_FK_jnt.ssc" "L_arm_03_FK_jnt_scaleConstraint1.tsc";
+connectAttr "L_arm_03_FK_jnt.pim" "L_arm_03_FK_jnt_scaleConstraint1.cpim";
+connectAttr "L_arm_03_FK_ctrl.s" "L_arm_03_FK_jnt_scaleConstraint1.tg[0].ts";
+connectAttr "L_arm_03_FK_ctrl.pm" "L_arm_03_FK_jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "L_arm_03_FK_jnt_scaleConstraint1.w0" "L_arm_03_FK_jnt_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_arm_03_FK_jnt.s" "L_hand_jnt.is";
+connectAttr "L_hand_jnt.s" "L_finger5_01_jnt.is";
 connectAttr "L_finger5_01_jnt.s" "L_finger5_02_jnt.is";
 connectAttr "L_finger5_02_jnt.s" "L_finger5_03_jnt.is";
+connectAttr "L_hand_jnt.s" "L_finger4_01_jnt.is";
+connectAttr "L_finger4_01_jnt.s" "L_finger4_02_jnt.is";
+connectAttr "L_finger4_02_jnt.s" "L_finger4_03_jnt.is";
+connectAttr "L_hand_jnt.s" "L_finger3_01_jnt.is";
+connectAttr "L_finger3_01_jnt.s" "L_finger3_02_jnt.is";
+connectAttr "L_finger3_02_jnt.s" "L_finger3_03_jnt.is";
+connectAttr "L_hand_jnt.s" "L_finger2_01_jnt.is";
+connectAttr "L_finger2_01_jnt.s" "L_finger2_02_jnt.is";
+connectAttr "L_finger2_02_jnt.s" "L_finger2_03_jnt.is";
+connectAttr "L_hand_jnt.s" "L_finger1_01_jnt.is";
+connectAttr "L_finger1_01_jnt.s" "L_finger1_02_jnt.is";
+connectAttr "L_arm_02_FK_jnt.ro" "L_arm_02_FK_jnt_parentConstraint1.cro";
+connectAttr "L_arm_02_FK_jnt.pim" "L_arm_02_FK_jnt_parentConstraint1.cpim";
+connectAttr "L_arm_02_FK_jnt.rp" "L_arm_02_FK_jnt_parentConstraint1.crp";
+connectAttr "L_arm_02_FK_jnt.rpt" "L_arm_02_FK_jnt_parentConstraint1.crt";
+connectAttr "L_arm_02_FK_jnt.jo" "L_arm_02_FK_jnt_parentConstraint1.cjo";
+connectAttr "L_arm_02_FK_ctrl.t" "L_arm_02_FK_jnt_parentConstraint1.tg[0].tt";
+connectAttr "L_arm_02_FK_ctrl.rp" "L_arm_02_FK_jnt_parentConstraint1.tg[0].trp";
+connectAttr "L_arm_02_FK_ctrl.rpt" "L_arm_02_FK_jnt_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_arm_02_FK_ctrl.r" "L_arm_02_FK_jnt_parentConstraint1.tg[0].tr";
+connectAttr "L_arm_02_FK_ctrl.ro" "L_arm_02_FK_jnt_parentConstraint1.tg[0].tro";
+connectAttr "L_arm_02_FK_ctrl.s" "L_arm_02_FK_jnt_parentConstraint1.tg[0].ts";
+connectAttr "L_arm_02_FK_ctrl.pm" "L_arm_02_FK_jnt_parentConstraint1.tg[0].tpm";
+connectAttr "L_arm_02_FK_jnt_parentConstraint1.w0" "L_arm_02_FK_jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_arm_02_FK_jnt.ssc" "L_arm_02_FK_jnt_scaleConstraint1.tsc";
+connectAttr "L_arm_02_FK_jnt.pim" "L_arm_02_FK_jnt_scaleConstraint1.cpim";
+connectAttr "L_arm_02_FK_ctrl.s" "L_arm_02_FK_jnt_scaleConstraint1.tg[0].ts";
+connectAttr "L_arm_02_FK_ctrl.pm" "L_arm_02_FK_jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "L_arm_02_FK_jnt_scaleConstraint1.w0" "L_arm_02_FK_jnt_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_arm_01_FK_jnt.ro" "L_arm_01_FK_jnt_parentConstraint1.cro";
+connectAttr "L_arm_01_FK_jnt.pim" "L_arm_01_FK_jnt_parentConstraint1.cpim";
+connectAttr "L_arm_01_FK_jnt.rp" "L_arm_01_FK_jnt_parentConstraint1.crp";
+connectAttr "L_arm_01_FK_jnt.rpt" "L_arm_01_FK_jnt_parentConstraint1.crt";
+connectAttr "L_arm_01_FK_jnt.jo" "L_arm_01_FK_jnt_parentConstraint1.cjo";
+connectAttr "L_arm_01_FK_ctrl.t" "L_arm_01_FK_jnt_parentConstraint1.tg[0].tt";
+connectAttr "L_arm_01_FK_ctrl.rp" "L_arm_01_FK_jnt_parentConstraint1.tg[0].trp";
+connectAttr "L_arm_01_FK_ctrl.rpt" "L_arm_01_FK_jnt_parentConstraint1.tg[0].trt"
+		;
+connectAttr "L_arm_01_FK_ctrl.r" "L_arm_01_FK_jnt_parentConstraint1.tg[0].tr";
+connectAttr "L_arm_01_FK_ctrl.ro" "L_arm_01_FK_jnt_parentConstraint1.tg[0].tro";
+connectAttr "L_arm_01_FK_ctrl.s" "L_arm_01_FK_jnt_parentConstraint1.tg[0].ts";
+connectAttr "L_arm_01_FK_ctrl.pm" "L_arm_01_FK_jnt_parentConstraint1.tg[0].tpm";
+connectAttr "L_arm_01_FK_jnt_parentConstraint1.w0" "L_arm_01_FK_jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_arm_01_FK_jnt.ssc" "L_arm_01_FK_jnt_scaleConstraint1.tsc";
+connectAttr "L_arm_01_FK_jnt.pim" "L_arm_01_FK_jnt_scaleConstraint1.cpim";
+connectAttr "L_arm_01_FK_ctrl.s" "L_arm_01_FK_jnt_scaleConstraint1.tg[0].ts";
+connectAttr "L_arm_01_FK_ctrl.pm" "L_arm_01_FK_jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "L_arm_01_FK_jnt_scaleConstraint1.w0" "L_arm_01_FK_jnt_scaleConstraint1.tg[0].tw"
+		;
+connectAttr "L_Clav_jnt.s" "L_arm_01_IK_jnt.is";
+connectAttr "L_arm_01_IK_jnt.s" "L_arm_02_IK_jnt.is";
+connectAttr "L_arm_02_IK_jnt.s" "L_arm_03_IK_jnt.is";
+connectAttr "L_arm_03_IK_jnt.tx" "effector1.tx";
+connectAttr "L_arm_03_IK_jnt.ty" "effector1.ty";
+connectAttr "L_arm_03_IK_jnt.tz" "effector1.tz";
+connectAttr "L_arm_03_IK_jnt.opm" "effector1.opm";
+connectAttr "L_Clav_jnt.ro" "L_Clav_jnt_parentConstraint1.cro";
+connectAttr "L_Clav_jnt.pim" "L_Clav_jnt_parentConstraint1.cpim";
+connectAttr "L_Clav_jnt.rp" "L_Clav_jnt_parentConstraint1.crp";
+connectAttr "L_Clav_jnt.rpt" "L_Clav_jnt_parentConstraint1.crt";
+connectAttr "L_Clav_jnt.jo" "L_Clav_jnt_parentConstraint1.cjo";
+connectAttr "L_Clav_ctrl.t" "L_Clav_jnt_parentConstraint1.tg[0].tt";
+connectAttr "L_Clav_ctrl.rp" "L_Clav_jnt_parentConstraint1.tg[0].trp";
+connectAttr "L_Clav_ctrl.rpt" "L_Clav_jnt_parentConstraint1.tg[0].trt";
+connectAttr "L_Clav_ctrl.r" "L_Clav_jnt_parentConstraint1.tg[0].tr";
+connectAttr "L_Clav_ctrl.ro" "L_Clav_jnt_parentConstraint1.tg[0].tro";
+connectAttr "L_Clav_ctrl.s" "L_Clav_jnt_parentConstraint1.tg[0].ts";
+connectAttr "L_Clav_ctrl.pm" "L_Clav_jnt_parentConstraint1.tg[0].tpm";
+connectAttr "L_Clav_jnt_parentConstraint1.w0" "L_Clav_jnt_parentConstraint1.tg[0].tw"
+		;
+connectAttr "L_Clav_jnt.ssc" "L_Clav_jnt_scaleConstraint1.tsc";
+connectAttr "L_Clav_jnt.pim" "L_Clav_jnt_scaleConstraint1.cpim";
+connectAttr "L_Clav_ctrl.s" "L_Clav_jnt_scaleConstraint1.tg[0].ts";
+connectAttr "L_Clav_ctrl.pm" "L_Clav_jnt_scaleConstraint1.tg[0].tpm";
+connectAttr "L_Clav_jnt_scaleConstraint1.w0" "L_Clav_jnt_scaleConstraint1.tg[0].tw"
+		;
 connectAttr "Spine_02_jnt.s" "R_Clav_jnt.is";
 connectAttr "R_Clav_jnt.s" "R_arm_01_FK_jnt.is";
 connectAttr "R_arm_01_FK_jnt.s" "R_arm_02_FK_jnt.is";
@@ -82726,6 +83062,9 @@ connectAttr "R_leg_02_FK_jnt.s" "R_leg_03_FK_jnt.is";
 connectAttr "R_leg_03_FK_jnt.s" "R_toe_jnt.is";
 connectAttr "transformGeometry1.og" "Spine_01_ctrlShape.cr";
 connectAttr "transformGeometry2.og" "Spine_02_ctrlShape.cr";
+connectAttr "L_arm_01_IK_jnt.msg" "ikHandle1.hsj";
+connectAttr "effector1.hp" "ikHandle1.hee";
+connectAttr "ikRPsolver.msg" "ikHandle1.hsv";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "main_bodySG.message" ":defaultLightSet.message";
@@ -82837,4 +83176,5 @@ connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "hulk_rig_v01_7:model:file9.msg" ":defaultTextureList1.tx" -na;
 connectAttr "hulk_rig_v01_7:model:file3.msg" ":defaultTextureList1.tx" -na;
+connectAttr "ikRPsolver.msg" ":ikSystem.sol" -na;
 // End of RiggingFinal.ma
