@@ -1,31 +1,30 @@
 //Maya ASCII 2027 scene
 //Name: RiggingFinal.ma
-//Last modified: Thu, Dec 10, 2026 03:15:06 PM
+//Last modified: Fri, Dec 11, 2026 11:31:35 AM
 //Codeset: 1252
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiStandardSurface"
 		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
-requires "stereoCamera" "10.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 10 Pro v2009 (Build: 19045)";
-fileInfo "UUID" "597D277B-4381-DB40-61CE-0EA491200EC0";
+fileInfo "UUID" "AC06F176-462C-AA73-BBB9-958FEEA39D62";
 createNode transform -s -n "persp";
 	rename -uid "1B29BF54-4539-24E0-AD6B-669D8C568F0C";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 7.88361964007062 156.68453846216241 270.905470032148 ;
-	setAttr ".r" -type "double3" -3.5999999999926779 -719.20000000017637 1.1803990243886196e-16 ;
+	setAttr ".t" -type "double3" 101.01780735667784 155.07166412238996 461.22900105674034 ;
+	setAttr ".r" -type "double3" -3.5999999999999979 -707.20000000016921 0 ;
 	setAttr ".rpt" -type "double3" 1.4207544447177713e-15 1.5091168050507917e-15 2.4359379351577299e-15 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "4D42767D-4AD2-D8ED-88EC-089FF9A78552";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 271.62140536015784;
+	setAttr ".coi" 458.71388519777224;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -84,7 +83,7 @@ createNode camera -s -n "sideShape" -p "side";
 createNode ikHandle -n "ikHandle1";
 	rename -uid "07D04DC3-46E0-A414-AF82-FF9D4AA77EED";
 	setAttr ".t" -type "double3" 89.301182752521683 143.62754571569431 12.265199519720202 ;
-	setAttr ".pv" -type "double3" 0.45740202834137056 -1.0532404852841233 -1.6375188135186822 ;
+	setAttr ".pv" -type "double3" 0.45740204752551689 -1.0532404660294403 -1.6375188205445208 ;
 	setAttr ".roc" yes;
 createNode transform -n "GEOMETRY";
 	rename -uid "9CF6D8BE-458D-62AF-7FEA-59AE32C134D2";
@@ -81708,7 +81707,7 @@ createNode parentConstraint -n "L_finger5_02_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 1.1945716118074888e-14 9.4795438357682167e-15 -3.0671853007277555e-15 ;
+	setAttr ".lr" -type "double3" 1.1951928138937121e-14 9.5789361695639501e-15 -3.0660205468160868e-15 ;
 	setAttr ".rst" -type "double3" 4.5935783798016985 8.5265128291212022e-14 -3.1974423109204508e-14 ;
 	setAttr ".rsrr" -type "double3" -9.8398410457777553e-15 2.0623909262614992e-15 -8.5415286855711443e-18 ;
 	setAttr -k on ".w0";
@@ -81836,7 +81835,7 @@ createNode parentConstraint -n "L_finger4_02_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 6.1523854619559907e-14 -1.485915390246237e-14 5.2056734825516087e-15 ;
+	setAttr ".lr" -type "double3" 6.2020816288538575e-14 -1.4113711398994359e-14 5.168401357378208e-15 ;
 	setAttr ".rst" -type "double3" 5.2125909465619209 -8.5265128291212022e-14 -6.0396132539608516e-14 ;
 	setAttr ".rsrr" -type "double3" 1.5902773407317584e-14 4.969616689786741e-16 2.4102640945465713e-15 ;
 	setAttr -k on ".w0";
@@ -81873,7 +81872,7 @@ createNode parentConstraint -n "L_finger4_01_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" 8.1998675381481291e-14 -1.4411888400381556e-14 -9.5416640443905598e-15 ;
+	setAttr ".lr" -type "double3" 8.2247156215970625e-14 -1.0336802714756422e-14 -9.5416640443905566e-15 ;
 	setAttr ".rst" -type "double3" 22.861888482692045 -6.8764980209647675 2.4784772895440597 ;
 	setAttr ".rsrr" -type "double3" 4.4130196205306295e-14 -3.6775163504421886e-15 -7.9513867036587935e-15 ;
 	setAttr -k on ".w0";
@@ -81964,7 +81963,7 @@ createNode parentConstraint -n "L_finger3_02_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -4.2738703532166049e-15 1.5629444489379314e-14 -2.8771751126041918e-14 ;
+	setAttr ".lr" -type "double3" -7.5786654519247888e-15 1.396462289830075e-14 -2.5595078957617295e-14 ;
 	setAttr ".rst" -type "double3" 7.2389512083349867 -2.8421709430404007e-14 -3.5527136788005009e-14 ;
 	setAttr ".rsrr" -type "double3" -8.1998675381481278e-15 1.7691835415640811e-14 6.1809607579222627e-15 ;
 	setAttr -k on ".w0";
@@ -82001,7 +82000,7 @@ createNode parentConstraint -n "L_finger3_01_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -3.478731682850721e-16 -3.9756933518293944e-15 7.9513867036587899e-16 ;
+	setAttr ".lr" -type "double3" -2.4848083448933715e-16 -3.180554681463516e-15 -7.9513867036587899e-16 ;
 	setAttr ".rst" -type "double3" 24.359859259587985 -0.53051738371447144 0.64934856319840151 ;
 	setAttr ".rsrr" -type "double3" 1.9878466759146985e-16 2.3854160110976372e-15 4.7708320221952744e-15 ;
 	setAttr -k on ".w0";
@@ -82092,7 +82091,7 @@ createNode parentConstraint -n "L_finger2_02_jnt_parentConstraint1" -p "L_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -1.6399735076296259e-14 -8.398652205739601e-15 -6.8083748650078394e-15 ;
+	setAttr ".lr" -type "double3" -1.0734372049939369e-14 -8.1004752043523944e-15 -6.559894030518502e-15 ;
 	setAttr ".rst" -type "double3" 6.9427009545708458 -1.4210854715202004e-13 0 ;
 	setAttr ".rsrr" -type "double3" -1.7691835415640811e-14 -1.6896696745274936e-15 
 		-2.3854160110976372e-15 ;
@@ -82358,7 +82357,6 @@ createNode joint -n "L_arm_01_IK_jnt" -p "L_Clav_jnt";
 createNode joint -n "L_arm_02_IK_jnt" -p "L_arm_01_IK_jnt";
 	rename -uid "5736EA37-458E-4271-0FA3-2D9DBCD82DAB";
 	setAttr ".t" -type "double3" 39.414505987313071 -6.088465098036725e-15 -2.776653772687515e-15 ;
-	setAttr ".r" -type "double3" -3.3477181694466172e-29 1.8993369363794316e-14 -1.1136659141666588e-13 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
 	setAttr ".jot" -type "string" "xzy";
@@ -82595,7 +82593,7 @@ createNode parentConstraint -n "R_finger5_01_jnt_parentConstraint1" -p "R_finger
 	setAttr ".erp" yes;
 	setAttr ".lr" -type "double3" -2.1230202498769177e-13 -6.8699981119611899e-13 3.3713879623513402e-13 ;
 	setAttr ".rst" -type "double3" -19.44082058943081 11.895731197740652 -6.2942157206791478 ;
-	setAttr ".rsrr" -type "double3" -3.0612838809086348e-14 -1.4312496066585824e-14 
+	setAttr ".rsrr" -type "double3" -3.0612838809086348e-14 -1.4312496066585827e-14 
 		6.3611093629270375e-15 ;
 	setAttr -k on ".w0";
 createNode scaleConstraint -n "R_finger5_01_jnt_scaleConstraint1" -p "R_finger5_01_jnt";
@@ -82685,7 +82683,7 @@ createNode parentConstraint -n "R_finger4_02_jnt_parentConstraint1" -p "R_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -1.8546609486284339e-13 -6.6309595491824483e-13 3.5524062502768209e-13 ;
+	setAttr ".lr" -type "double3" -2.1130810164973438e-13 -6.5748028805878575e-13 3.5004737558685507e-13 ;
 	setAttr ".rst" -type "double3" -5.2125596516439892 -0.018041851599917891 -0.00086361088506592409 ;
 	setAttr ".rsrr" -type "double3" 1.8884543421189618e-15 -5.0690090235824809e-15 2.8687112341793984e-14 ;
 	setAttr -k on ".w0";
@@ -82722,9 +82720,9 @@ createNode parentConstraint -n "R_finger4_01_jnt_parentConstraint1" -p "R_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -4.2192045696291321e-14 -7.1522723399410846e-13 2.957915853761074e-13 ;
+	setAttr ".lr" -type "double3" -5.521244142353258e-14 -7.1651933433345273e-13 2.9420130803537564e-13 ;
 	setAttr ".rst" -type "double3" -22.859500007361873 6.8545485701804481 -2.5599693386095623 ;
-	setAttr ".rsrr" -type "double3" 1.9704530175004446e-14 -1.1231333718918048e-14 1.1131941385122309e-14 ;
+	setAttr ".rsrr" -type "double3" 1.9704530175004446e-14 -1.123133371891805e-14 1.1131941385122309e-14 ;
 	setAttr -k on ".w0";
 createNode scaleConstraint -n "R_finger4_01_jnt_scaleConstraint1" -p "R_finger4_01_jnt";
 	rename -uid "9A82877F-4A6F-72C8-CA30-78BB76215C1A";
@@ -82813,7 +82811,7 @@ createNode parentConstraint -n "R_finger3_02_jnt_parentConstraint1" -p "R_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -3.2252812316716185e-13 -4.3516448544117477e-13 5.613989613826231e-13 ;
+	setAttr ".lr" -type "double3" -3.1949665698639198e-13 -4.302445649182858e-13 5.6773910517514004e-13 ;
 	setAttr ".rst" -type "double3" -7.2389111804727477 -0.022631436046310682 0.0082058506717856972 ;
 	setAttr ".rsrr" -type "double3" -5.3423379415207467e-15 1.3219180394832744e-14 3.4857978565815117e-14 ;
 	setAttr -k on ".w0";
@@ -82850,7 +82848,7 @@ createNode parentConstraint -n "R_finger3_01_jnt_parentConstraint1" -p "R_finger
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -8.8111303909921584e-14 -5.5023595989318794e-13 5.4148943451916422e-13 ;
+	setAttr ".lr" -type "double3" -8.806160774302372e-14 -5.4944082122282211e-13 5.4228457318953005e-13 ;
 	setAttr ".rst" -type "double3" -24.358106481592216 0.50981579729313253 -0.72703636919217729 ;
 	setAttr ".rsrr" -type "double3" -6.8580710319057077e-15 -6.3611093629270327e-15 
 		9.5416640443905503e-15 ;
@@ -83522,7 +83520,7 @@ createNode parentConstraint -n "R_toe_jnt_parentConstraint1" -p "R_toe_jnt";
 	setAttr ".erp" yes;
 	setAttr ".lr" -type "double3" -9.7650282914023823 28.167002942901775 -43.367244969301815 ;
 	setAttr ".rst" -type "double3" 18.797802189330248 1.4210854715202004e-14 -10.224239699246555 ;
-	setAttr ".rsrr" -type "double3" -9.7650282914023698 28.167002942901778 -43.367244969301801 ;
+	setAttr ".rsrr" -type "double3" -9.7650282914023698 28.167002942901782 -43.367244969301801 ;
 	setAttr -k on ".w0";
 createNode scaleConstraint -n "R_toe_jnt_scaleConstraint1" -p "R_toe_jnt";
 	rename -uid "EFE03DCA-4396-C682-4E19-D2B4743E68C2";
@@ -83591,9 +83589,9 @@ createNode parentConstraint -n "R_leg_02_FK_jnt_parentConstraint1" -p "R_leg_02_
 	setAttr -k off ".sy";
 	setAttr -k off ".sz";
 	setAttr ".erp" yes;
-	setAttr ".lr" -type "double3" -7.4047288677822526e-15 -9.7093886076708535e-15 1.2671940182000369e-14 ;
+	setAttr ".lr" -type "double3" -7.4606370555423531e-15 -9.7528727537064864e-15 1.2671551930696478e-14 ;
 	setAttr ".rst" -type "double3" 55.339170999442935 -1.7780431257108376e-05 1.7645396082650997 ;
-	setAttr ".rsrr" -type "double3" -7.4047288677822526e-15 -9.7093886076708535e-15 
+	setAttr ".rsrr" -type "double3" -7.4047288677822526e-15 -9.7093886076708551e-15 
 		1.2671940182000369e-14 ;
 	setAttr -k on ".w0";
 createNode scaleConstraint -n "R_leg_02_FK_jnt_scaleConstraint1" -p "R_leg_02_FK_jnt";
@@ -83967,7 +83965,7 @@ createNode nurbsCurve -n "R_leg_03_ctrlShape" -p "R_leg_03_ctrl";
 createNode transform -n "R_toe_ctrl_grp" -p "R_leg_03_ctrl";
 	rename -uid "9500E37B-4EC6-1D52-098D-B1AA4CEB4D7A";
 	setAttr ".t" -type "double3" 18.797826457100015 0.00010227434776588495 -10.224244313231736 ;
-	setAttr ".r" -type "double3" -9.7650282914023787 28.167002942901775 -43.367244969301794 ;
+	setAttr ".r" -type "double3" -9.7650282914023805 28.167002942901775 -43.367244969301794 ;
 	setAttr ".s" -type "double3" 0.99999999999999989 1.0000000000000002 1.0000000000000002 ;
 createNode transform -n "R_toe_ctrl" -p "R_toe_ctrl_grp";
 	rename -uid "0D2A942E-489D-C1DD-176D-879B2BF8F89E";
@@ -84254,7 +84252,7 @@ createNode nurbsCurve -n "L_finger2_01_ctrlShape" -p "L_finger2_01_ctrl";
 createNode transform -n "L_finger2_02_ctrl_grp" -p "L_finger2_01_ctrl";
 	rename -uid "723B3F85-41D6-0D9B-C8E5-98A8F0E39495";
 	setAttr ".t" -type "double3" 6.9427009545708316 -2.8421709430404007e-14 7.1054273576010019e-15 ;
-	setAttr ".r" -type "double3" 4.8682978549080262 5.6684833756549828 10.279547242071454 ;
+	setAttr ".r" -type "double3" 4.8682978549080262 5.6684833756549837 10.279547242071454 ;
 	setAttr ".s" -type "double3" 1.0000000000000002 1 1.0000000000000002 ;
 createNode transform -n "L_finger2_02_ctrl" -p "L_finger2_02_ctrl_grp";
 	rename -uid "61750C38-41DC-EB3B-6091-1FA168088048";
@@ -84509,7 +84507,7 @@ createNode nurbsCurve -n "L_finger5_01_ctrlShape" -p "L_finger5_01_ctrl";
 createNode transform -n "L_finger5_02_ctrl_grp" -p "L_finger5_01_ctrl";
 	rename -uid "77E86EA9-414E-56CE-85F4-B7B0EB776FC8";
 	setAttr ".t" -type "double3" 4.5935783798017553 2.8421709430404007e-14 -1.4210854715202004e-14 ;
-	setAttr ".r" -type "double3" -0.98248798896691181 0.30564091465073584 8.9167253329865019 ;
+	setAttr ".r" -type "double3" -0.98248798896691181 0.3056409146507359 8.9167253329865019 ;
 	setAttr ".s" -type "double3" 1 1.0000000000000004 1 ;
 createNode transform -n "L_finger5_02_ctrl" -p "L_finger5_02_ctrl_grp";
 	rename -uid "9AC4908D-4C59-D96F-6F1C-4C9EB027AE6F";
@@ -84958,7 +84956,7 @@ createNode nurbsCurve -n "R_finger4_01_ctrlShape" -p "R_finger4_01_ctrl";
 createNode transform -n "R_finger4_02_ctrl_grp" -p "R_finger4_01_ctrl";
 	rename -uid "97CA8576-45A2-B365-D732-94B686FF2CF2";
 	setAttr ".t" -type "double3" -5.2249512951710493 -0.08379728575167178 -0.006428132676390419 ;
-	setAttr ".r" -type "double3" 1.6978444887351452 -5.5806383265271791 14.423411632211348 ;
+	setAttr ".r" -type "double3" 1.6978444887351454 -5.5806383265271791 14.423411632211348 ;
 	setAttr ".s" -type "double3" 1.0000000000000004 1 1.0000000000000002 ;
 createNode transform -n "R_finger4_02_ctrl" -p "R_finger4_02_ctrl_grp";
 	rename -uid "A71FAA34-47CD-0DBF-EAB9-C188EE1AF34A";
@@ -85095,7 +85093,7 @@ createNode nurbsCurve -n "R_finger5_03_ctrlShape" -p "R_finger5_03_ctrl";
 		-110.62739205928415 119.32007574566573 9.3478542602799664
 		;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "8AE4ECFD-4D81-9243-6DB2-3E973B00AF93";
+	rename -uid "18B27A4E-4B01-3E05-E474-69971CC74A33";
 	setAttr -s 7 ".lnk";
 	setAttr -s 7 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
@@ -85105,11 +85103,11 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "FF606D89-4F09-4427-A38D-709719F113AE";
+	rename -uid "DE22E055-4D37-AA23-457B-2781BBC5D84F";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "2761B513-4594-373D-A797-B0A63FD02E81";
+	rename -uid "C0EE5C9D-40DF-66A7-377B-2F986CCC077F";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "0F322C40-4B7F-8118-2B9D-C89E530B4F1E";
+	rename -uid "FFE0430F-4579-E606-A27B-43844B8B1075";
 	setAttr ".cdl" 1;
 	setAttr -s 2 ".dli[1]"  1;
 	setAttr -s 2 ".dli";
@@ -85117,7 +85115,7 @@ createNode displayLayer -n "defaultLayer";
 	rename -uid "6B689CC2-4257-6E40-C8A5-59B5CBD1A7E6";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "909FDFDE-404D-D842-41D4-C1A0E320A0D8";
+	rename -uid "69552F21-436F-853B-6DF8-FD87FB0C22E6";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "34B94DD3-49E5-ADD1-5864-27BBDCE51060";
 	setAttr ".g" yes;
@@ -85355,7 +85353,6 @@ select -ne :hardwareRenderGlobals;
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
 select -ne :ikSystem;
-	setAttr -s 4 ".sol";
 connectAttr "L_arm_01_IK_jnt.msg" "ikHandle1.hsj";
 connectAttr "effector1.hp" "ikHandle1.hee";
 connectAttr "ikRPsolver.msg" "ikHandle1.hsv";
